@@ -516,10 +516,8 @@ export class QuotationService {
 
     const pair = `${fromSymbol.toLowerCase()}${toSymbol.toLowerCase()}`;
 
-    const quidaxAccountId =
-      await this.transactionService.getQuidaxUserId(userId);
     const swapQuotation = await this.quidaxSwapService.createInstantSwapRequest(
-      quidaxAccountId,
+      "me",
       {
         from_currency: fromSymbol.toLowerCase(),
         to_currency: toSymbol.toLowerCase(),
